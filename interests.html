@@ -1,316 +1,178 @@
-<!DOCTYPE html>
-<html lang="en" class="dark"> <head> <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Research Interests - Spyridon Oikonomidis</title> <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class', // Keep dark mode enabled
-            theme: {
-                extend: {
-                     colors: {
-                        orcid: '#A6CE39',
-                        researchgate: '#00CCBB',
-                        facebook: '#1877F2'
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        html, body {
-            height: 100%;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            @apply transition-colors duration-300;
-            position: relative;
-            /* Default body styles for dark mode - text set to a light gray for readability */
-            @apply bg-slate-900 text-gray-100; /* Changed from text-gray-300 */
-        }
-        .section-title {
-            /* Styles for dark mode - text set to white */
-            @apply text-2xl font-semibold text-white mb-6 pb-2 border-b border-gray-700; /* Changed from text-gray-100 */
-        }
-        .nav-link {
-            /* Nav links are white in dark mode */
-            @apply px-3 py-2 rounded-md text-sm font-bold text-white hover:bg-green-600 hover:text-white transition-colors;
-        }
-         .nav-link-active {
-            @apply bg-green-700 text-white font-bold;
-        }
-        .content-card {
-            /* Content card in dark mode */
-            @apply bg-slate-800 p-6 rounded-lg shadow-lg;
-        }
-        .tab-button {
-            /* Tab buttons in dark mode */
-            @apply px-4 py-2 -mb-px font-semibold border-b-2 border-transparent rounded-t-lg text-gray-300 hover:text-green-400 hover:border-green-400 focus:outline-none;
-        }
-        .tab-button.active {
-            /* Active tab button in dark mode */
-            @apply text-green-500 border-green-500;
-        }
-        .tab-content {
-            @apply hidden p-1;
-        }
-        .tab-content.active {
-            @apply block;
-        }
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Spyridon Oikonomidis</title>
+<meta name="description" content="Research themes and publications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#dfeddc;--sheet:#f1f8ef;--ink:#1e5c38;--muted:#4a7158;--line:#b9cfb6;--orchid:#73286f;--mirror:#2b55a8;--saffron:#c4620a;--leaf:#3f7048;
+--serif:"Literata",Georgia,serif;--sans:"Commissioner",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--paper);color:var(--ink);font:400 1.02rem/1.65 var(--sans)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--orchid);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mirror);outline-offset:3px}
+h1,h2,h3,blockquote{font-family:var(--serif);line-height:1.15;font-weight:600}
+h1{font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-.02em;margin-bottom:1.2rem}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 1.2rem}
+h3{font-size:1.15rem;margin:0 0 .3rem}
+p{margin-bottom:1rem;max-width:68ch}
+.wrap{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+.narrow{max-width:860px}
+div.wrap{padding-block:0}
+main>div.wrap{padding-block:3.5rem}
+section .wrap{padding-block:4.5rem}
+.narrow h2{margin-top:3.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--sheet);padding:.5rem}
+.top{position:sticky;top:0;z-index:10;background:var(--sheet);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem;padding-block:.8rem}
+.brand{font:600 1.15rem var(--serif);color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:1.3rem}
+nav a{color:var(--ink);text-decoration:none;padding-block:.2rem;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--orchid)}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:1.5px solid var(--ink);padding:.65rem 1.15rem;border-radius:3px;text-decoration:none;font-weight:500;margin:0 .5rem .5rem 0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.hero{display:block;background:var(--sheet)}
+.intro{max-width:1140px;margin-inline:auto;padding:5rem clamp(1.25rem,5vw,5rem) 4rem}
+.role{font:400 1.35rem/1.6 var(--serif);max-width:40ch;margin-bottom:2rem}
+.specimen{position:relative;min-height:24rem;background:#222}
+.specimen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.specimen figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;display:block;background:var(--sheet);padding:.8rem 1rem;border:1px solid var(--ink);outline:4px solid var(--sheet)}
+figcaption small{display:block;color:var(--muted);font-size:.8rem}
+.specimen em{font:italic 600 1.15rem var(--serif)}
+button{font:500 .92rem var(--sans);cursor:pointer;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:.45rem .8rem}
+.about{display:grid;grid-template-columns:minmax(0,22rem) 1fr;gap:4rem;align-items:center}
+blockquote{font-style:italic;font-weight:400;font-size:1.5rem;color:var(--leaf);margin-bottom:1.5rem}
+.band{background:var(--sheet);border-block:1px solid var(--line)}
+.band h3{margin:3.5rem 0 1rem;font-size:1.4rem}
+.nums{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink)}
+.nums div{flex:1 1 8.5rem;display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:1rem 1rem 0 0}
+.nums dd{font:600 3rem/1 var(--serif);margin-bottom:.4rem}
+.nums dt{color:var(--muted);font-size:.9rem;line-height:1.35}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.legend button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;background:var(--c)}
+[data-h=nkua]{--c:var(--orchid)}[data-h=imfe]{--c:var(--leaf)}[data-h=other]{--c:var(--saffron)}[data-h=intl]{--c:var(--mirror)}
+ol,ul{list-style:none}
+.axis,.gantt li{display:grid;grid-template-columns:minmax(0,21rem) 1fr;gap:.8rem;align-items:center}
+.axis div{display:grid;grid-template-columns:repeat(10,1fr);font-size:.8rem;color:var(--muted)}
+.gantt li{border-top:1px solid var(--line);padding:.16rem 0}
+.t{font-size:.86rem;line-height:1.2}.t small{display:inline;margin-left:.5rem;color:var(--muted);font-size:.74rem;white-space:nowrap}
+.track{position:relative;height:1.1rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
+.bar{position:absolute;top:.25rem;height:.6rem;min-width:.6rem;border-radius:1rem;background:var(--c)}
+.bar.open{border-radius:1rem 0 0 1rem}
+[hidden]{display:none!important}
+.key b,.seeds b{display:inline-block;width:1.05rem;height:.72rem;border-radius:50%}
+b.p{background:var(--orchid)}b.c{border:2px solid var(--leaf)}
+.key{font-size:.9rem;color:var(--muted)}.key b{margin:0 .2rem 0 .6rem}.key b:first-child{margin-left:0}
+.seeds{display:grid;grid-template-columns:repeat(10,1fr);align-items:end;margin-bottom:2.5rem;text-align:center}
+.stack{display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:.5rem}
+.yr{display:block;border-top:2px solid var(--ink);font-size:.8rem;padding-top:.3rem}
+.rec li{display:grid;grid-template-columns:8.5rem 1fr;gap:1.2rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.rec li>span{color:var(--muted);font-size:.92rem}
+.rec p{margin:0}
+.pubs h3{font-size:1.1rem}
+details{margin-top:.5rem}summary{cursor:pointer;color:var(--mirror)}details p{margin-top:.5rem;font-size:.95rem}
+.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem;margin-bottom:4.5rem}
+.themes img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1rem}
+.gallery{columns:3 18rem;column-gap:1.2rem;margin-top:2rem}
+.gallery figure{break-inside:avoid;background:var(--sheet);border:1px solid var(--line);padding:.6rem;margin-bottom:1.2rem}
+.gallery img{width:100%;height:auto}
+.gallery figcaption{padding-top:.5rem;font-family:var(--serif)}
+dialog{margin:auto;border:0;background:#101512;color:#fff;padding:.8rem;width:min(1200px,96vw);max-height:96vh}
+dialog::backdrop{background:rgb(0 0 0/.85)}
+dialog img{max-height:80vh;margin-inline:auto}
+dialog div{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin-top:.7rem}
+dialog p{margin:0 1rem;font-family:var(--serif)}
+footer{background:#143d26;color:#d5ecdc}
+footer a{color:#fff}
+.foot{display:grid;grid-template-columns:1.4fr 1.2fr .8fr;gap:2.5rem;padding-block:4.5rem 3rem}
+address{font-style:normal}
+.mail{font:600 1.2rem var(--serif);overflow-wrap:anywhere}
+.foot small{grid-column:1/-1;text-align:center;border-top:1px solid #3f6a50;margin-top:1rem;padding-top:2rem}
+@media(max-width:820px){
+.hero,.about,.foot,.themes{grid-template-columns:1fr}
+.specimen{min-height:105vw}
+.about{gap:2rem}
+.axis{display:none}
+.gantt li{grid-template-columns:1fr;gap:.2rem}
+.rec li{grid-template-columns:1fr;gap:.2rem}
+.yr{writing-mode:vertical-rl;margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Spyridon Oikonomidis</a><nav aria-label="Main"><a href="index.html">Home</a><a href="experience.html">Experience</a><a href="interests.html" aria-current=page>Research</a><a href="nature_photography.html">Photographs</a></nav></div></header>
+<main id="main">
+<div class="wrap"><h1>Research</h1><div class="themes"><article><img src="img/orchis-punctulata-s.webp" alt="Orchis punctulata" loading="lazy"><div><h3>Orchid seed storage</h3><p>Long-term ex situ conservation of Mediterranean orchid seeds under seed bank conditions.</p></div></article><article><img src="img/ophrys-helenae-s.webp" alt="Ophrys helenae" loading="lazy"><div><h3>Orchid germination and pollination</h3><p>The individual factors behind germination, and how in situ conditions such as cross- or self-pollination affect seed quality.</p></div></article><article><img src="img/cephalanthera-cucullata-s.webp" alt="Cephalanthera cucullata" loading="lazy"><div><h3>Population dynamics of rare plants</h3><p>Monitoring of more than ten years for species such as <i>Cephalanthera cucullata</i> and <i>Veronica oetaea</i>, with ecophysiology and matrix models.</p></div></article><article><img src="img/minuartia-parnonia-s.webp" alt="Minuartia parnonia" loading="lazy"><div><h3>Seed banking the Greek flora</h3><p>Collecting and conserving endemic and threatened species with the NKUA Seed Bank.</p></div></article></div>
+<h2>Publications</h2><div class="legend" role="group" aria-label="Filter publications"><button type="button" data-f="all" aria-pressed="true">All 15</button><button type="button" data-f="orchid" aria-pressed="false">Orchids</button><button type="button" data-f="trees" aria-pressed="false">Trees and forests</button><button type="button" data-f="flora" aria-pressed="false">Rare and coastal flora</button><button type="button" data-f="other" aria-pressed="false">Education</button></div><ul class="rec pubs"><li data-h="orchid"><span>2026</span><div><h3>Training a model to predict asymbiotic germination of orchid seeds on the basis of subfamily, seed morphology and niche profile</h3><p><b>Oikonomidis S.</b>, Nersesyan A., Kosyan H., Vardanyan S., Thanos C.A.<br><em>Plants 15: 2551</em>.</p></div></li><li data-h="orchid"><span>2026</span><div><h3>Tipping the ex situ orchid seed conservation scale: successful medium-term seed storage of 30 terrestrial orchids</h3><p><b>Oikonomidis S.</b>, Thanos C.A.<br><em>Biodiversity and Conservation 35: 173</em>.</p></div></li><li data-h="trees"><span>2026</span><div><h3>From cone to seedling: reproductive biology of <i>Juniperus drupacea</i> at its westernmost distribution limit</h3><p>Daskalakou E., <b>Oikonomidis S.</b>, Thanos C.A.<br><em>Plant Biosystems</em>.</p></div></li><li data-h="flora"><span>2025</span><div><h3><i>Veronica oetaea</i>, a critically endangered narrow endemic of Mt. Oeta (Central Greece): population dynamics and conservation threats</h3><p><b>Oikonomidis S.</b>, Koutsovoulou K., Dimitriadis I., Bantounas A., Delipetrou P., Thanos C.A., Georghiou K.<br><em>Journal for Nature Conservation 89</em>.</p></div></li><li data-h="flora"><span>2025</span><div><h3>Seed banking of Mediterranean coastal plants: an analysis to identify current seed availability and gaps to guide future seed collection and habitat restoration</h3><p>Vitis M., et al., including <b>Oikonomidis S.</b><br><em>Journal of Coastal Conservation 29</em>.</p></div></li><li data-h="orchid"><span>2024</span><div><h3>Orchid embryo-to-seed (E:S) ratio as an indicator of germination behaviour and its ecological implications</h3><p><b>Oikonomidis S.</b>, Thanos C.A.<br><em>Seed Science Research 34: 218–227</em>. <a href="https://doi.org/10.1017/S0960258524000242">Open article</a></p><details><summary>Abstract</summary><p>Although the seeds of various Orchidaceae members can be readily germinated on sterile nutrient media, numerous species exhibit complete asymbiotic germination failure. Also, while seed morphology in orchids has been previously linked to dispersal, associations with germinability have not been widely explored. We compiled seed morphometric and germination data for 203 orchid species globally, drawing from international literature and our lab's unpublished findings. Based on (a) final germination percentage and (b) pre-treatment duration, two distinct groups of asymbiotic germination behaviour emerged – termed compliant and defiant, respectively. Additionally, a statistically significant relationship between germinability and the embryo-to-seed (E:S) length ratio was observed. E:S values tended to be lower in species with defiant germination and higher in those with compliant germination. We further correlated seed morphometric and germination data with phylogenetically and ecologically significant parameters (subfamily, growth form, mycoheterotrophy level, climatic zone and habitat shadiness). Notably, lower E:S values and defiant germination predominate in orchids of shaded habitats, while compliant germination is more prevalent in open habitats. Lastly, considering the mycoheterotrophy continuum, we propose that the reduction in the E:S ratio is linked to the adaptation of various orchid lineages to shaded habitats through both an increased dispersal ability and their greater reliance on fungal symbiosis.</p></details></div></li><li data-h="orchid"><span>2024</span><div><h3>Towards a standardised orchid germination protocol: determining the optimal duration of chemical scarification for orchid seeds by means of viability and permeability staining</h3><p><b>Oikonomidis S.</b>, Koutsovoulou K., Tsiftsis S., Thanos C.A.<br><em>Plant Biosystems 158: 563–571</em>. <a href="https://doi.org/10.1080/11263504.2024.2347847">Open article</a></p><details><summary>Abstract</summary><p>Complex nutrient media are used for the germination of orchids in the laboratory. These substrates are also suitable for the growth of microbes and thus the sterilization of both the medium and the seeds prior to sowing is mandatory. The surface disinfection of orchid seeds with chemical substances eliminates possible infections and enhances germination in several cases, by chemically scarifying their seed coats. However, long durations of chemical treatments may result in viability loss, and consequently, precisely determining the optimal treatment duration is essential for developing effective germination protocols. In this study, the double staining technique with Tetrazolium Chloride and Trypan Blue is tested as a proxy method to determine the optimal chemical treatment duration for 10 orchid taxa of Greece. Various durations of chemical treatment with 5% Ca(OCl)<sub>2</sub> were carried out on independent seed samples which were subsequently tested, pairwise, for both germination and viability. The results in the corresponding experiments are extraordinarily similar and we conclude that the double viability staining is a quick and accurate technique in determining the permeability and optimal duration for chemical scarification prior to germination experiments. The storability potential of the taxa studied is discussed in comparison with previous data of the NKUA Seed Bank.</p></details></div></li><li data-h="orchid"><span>2024</span><div><h3>The effect of pollen origin (self- and cross-pollination) on seed production and viability in <i>Ophrys</i> (Orchidaceae)</h3><p><b>Oikonomidis S.</b>, Koutsovoulou K., Kaltsis A., Constantinou C., Andreou M., Kadis C., Georghiou K., Thanos C.A.<br><em>Botany Letters 171: 500–508</em>. <a href="https://doi.org/10.1080/23818107.2024.2393360">Open article</a></p><details><summary>Abstract</summary><p>The pollination biology of the genus <i>Ophrys</i> has been extensively explored, primarily due to their utilisation of sexual deception to attract pollinators. Typically, members of this genus produce a low number of fruits per individual and are considered obligate crossers. However, instances of self-pollination in <i>Ophrys</i> are not uncommon, although the impact of pollen origin on seed production remains understudied. As a predominantly cross-pollinated genus we hypothesise that self-pollination in <i>Ophrys</i> has a negative effect on seed production. The results of the present work will support decision making for the conservation of the genus. We investigate the consequences of self- and cross-pollination on (a) empty seeds produced and (b) viability of sound seeds for three <i>Ophrys</i> species: <i>Ophrys aesculapii</i>, <i>Ophrys ferrum-equinum</i>, and <i>Ophrys kotschyi</i> native to the East Mediterranean region. Bagged individuals of these species were meticulously hand-pollinated with pollen sourced either from their own flowers or from neighbouring individuals. Significant differences were observed across all three species, both in terms of the number of empty seeds and the viability of the produced seeds, with significantly lower viability and higher number of empty seeds in seed collections from self-pollinated individuals. Despite being self-compatible, the three <i>Ophrys</i> species exhibited notable inbreeding depression, as evidenced by the outcomes of this study. Based on our results the implementation of controlled cross hand-pollination in wild population may contribute in the increase of the reproductive success of <i>Ophrys spp.</i> by increasing the quality and quantity of the produced seeds.</p></details></div></li><li data-h="orchid"><span>2024</span><div><h3>Orchids of Greece: seed biology and ex situ conservation</h3><p><b>Oikonomidis S.</b><br><em>Ph.D. thesis, NKUA</em>.</p></div></li><li data-h="trees"><span>2023</span><div><h3>Assessment of herbaceous plant composition, diversity and indicator species in the <i>Juniperus drupacea</i> forest openings of Mt. Parnonas, Greece</h3><p>Solomou A.D., Korakaki E., Avramidou E.V., Boutsios S., <b>Oikonomidis S.</b>, Daskalakou E.<br><em>Sustainability 15</em>.</p></div></li><li data-h="trees"><span>2022</span><div><h3>Seed germination traits of <i>Pinus heldreichii</i> in two Greek populations and implications for conservation</h3><p>Daskalakou E.N., Koutsovoulou K., <b>Oikonomidis S.</b>, Thanos C.A.<br><em>iForest 15: 331–338</em>.</p></div></li><li data-h="trees"><span>2022</span><div><h3>Population characteristics of <i>Juniperus drupacea</i> at the westernmost marginal area of its world distribution (Mt. Parnon, Greece)</h3><p>Daskalakou E.N., <b>Oikonomidis S.</b>, Boutsios S., Ioannidis K., Thanos C.A.<br><em>Flora Mediterranea 32: 305–316</em>.</p></div></li><li data-h="orchid"><span>2021</span><div><h3>Germination of <i>Anacamptis sancta</i> (Orchidaceae) in nutrient media, water agar and various light regimes</h3><p><b>Oikonomidis S.</b>, Thanos C.A.<br><em>Flora Mediterranea 31: 271–276</em>.</p></div></li><li data-h="other"><span>2021</span><div><h3>Η συμβολή των Υποδιευθυντών/ντριών δημοτικών σχολείων στη διοικητική λειτουργία της σχολικής μονάδας</h3><p>Papadatou E., Raptis N., Skoulidas N., <b>Oikonomidis S.</b><br><em>Επιστημονικό Βήμα του Δασκάλου 25: 145–168 (in Greek)</em>.</p></div></li><li data-h="orchid"><span>2020</span><div><h3>Germination of <i>Neotinea maculata</i> (Orchidaceae) in nutrient media and distilled water</h3><p><b>Oikonomidis S.</b>, Koutsovoulou K., Thanos C.A.<br><em>Flora Mediterranea 30: 394–399</em>.</p></div></li></ul></div>
+</main>
+<footer id="contact"><div class="wrap foot">
+<div><h2>Get in touch</h2><p>I am always glad to discuss research and possible collaborations.</p>
+<p><a class="mail" href="mailto:soikonomidis@biol.uoa.gr">soikonomidis@biol.uoa.gr</a></p></div>
+<address>Seed Bank, Section of Botany<br>Department of Biology<br>National and Kapodistrian University of Athens<br>15784 Athens, Greece<br><a href="tel:+306971634291">+30 6971634291</a></address>
+<ul>
+<li><a href="https://orcid.org/0000-0003-4779-6897">ORCID</a></li>
+<li><a href="https://scholar.google.com/citations?hl=en&amp;user=9K2HGgUAAAAJ">Google Scholar</a></li>
+<li><a href="https://www.researchgate.net/profile/Spyridon-Oikonomidis">ResearchGate</a></li>
+<li><a href="https://instagram.com/s.oikonomidis/">Instagram</a></li>
+<li><a href="https://www.facebook.com/profile.php?id=100070040256387">Facebook</a></li>
+</ul>
+<small>© 2026 Spyridon Oikonomidis. Last updated December 2026.</small>
+</div></footer>
+<script>
+// Filters (project timeline and publications)
+document.querySelectorAll('.legend').forEach(group => {
+  const items = group.parentElement.querySelectorAll('li[data-h]');
+  group.addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    items.forEach(li => li.hidden = btn.dataset.f !== 'all' && li.dataset.h !== btn.dataset.f);
+  });
+});
 
-        /* Styles for page background */
-        .page-background-image {
-            background-image: url('https://raw.githubusercontent.com/soikonomidis/Personal_page/main/Background.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-        }
-        .page-background-overlay {
-            /* Original overlay opacity for dark mode */
-            background-color: rgba(0, 0, 0, 0.40); 
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-        .content-on-top {
-            position: relative;
-            z-index: 1;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background-color: transparent;
-        }
-        .content-on-top > main {
-            flex-grow: 1;
-        }
-        /* Custom text shadow for better readability on dark backgrounds */
-        .text-shadow-for-dark-mode-text {
-             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); 
-        }
-    </style>
-    </head>
-<body class="bg-slate-900 text-gray-100"> <div class="page-background-image"></div>
-    <div class="page-background-overlay"></div>
+// Home page: change the featured species
+const next = document.getElementById('heroNext');
+if (next) {
+  let i = 0;
+  next.addEventListener('click', () => {
+    i = (i + 1) % window.HERO.length;
+    const [id, name] = window.HERO[i];
+    const img = document.getElementById('heroImg');
+    img.src = `img/${id}.webp`; img.alt = name;
+    document.getElementById('heroName').textContent = name;
+  });
+}
 
-    <div class="content-on-top">
-        <header class="bg-green-700 shadow-md sticky top-0 z-50 transition-colors duration-300"> <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-16">
-                    <div class="flex items-center">
-                        <a href="index.html" class="text-xl font-bold text-white text-shadow-for-dark-mode-text">Spyridon Oikonomidis</a>
-                    </div>
-                    <div class="hidden md:flex items-center">
-                        <div class="ml-10 flex items-baseline space-x-4">
-                            <a href="index.html#about" class="nav-link text-shadow-for-dark-mode-text">About</a>
-                            <a href="experience.html" class="nav-link text-shadow-for-dark-mode-text">Experience</a>
-                            <a href="interests.html" class="nav-link nav-link-active text-shadow-for-dark-mode-text">Interests</a>
-                            <a href="nature_photography.html" class="nav-link text-shadow-for-dark-mode-text">Nature Photography</a>
-                        </div>
-                        </div>
-                    <div class="md:hidden flex items-center">
-                         <button id="mobile-menu-button" type="button" class="ml-auto inline-flex items-center justify-center p-2 rounded-md text-green-100 hover:text-white hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
-                            <span class="sr-only">Open main menu</span>
-                            <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                            <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </nav>
-            <div class="md:hidden hidden" id="mobile-menu">
-                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                    <a href="index.html#about" class="block nav-link text-base text-shadow-for-dark-mode-text">About</a>
-                    <a href="experience.html" class="block nav-link text-base text-shadow-for-dark-mode-text">Experience</a>
-                    <a href="interests.html" class="block nav-link text-base nav-link-active text-shadow-for-dark-mode-text">Interests</a>
-                    <a href="nature_photography.html" class="block nav-link text-base text-shadow-for-dark-mode-text">Nature Photography</a>
-                </div>
-            </div>
-        </header>
-
-        <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <section id="researchInterests" class="mb-12 scroll-mt-20">
-                <div class="content-card">
-                    <div class="mb-6 border-b border-gray-700"> <nav class="flex space-x-1 sm:space-x-2" aria-label="Tabs">
-                            <button type="button" class="tab-button active" data-tab-target="#researchContent" role="tab" aria-controls="researchContent" aria-selected="true">Research</button>
-                            <button type="button" class="tab-button" data-tab-target="#publicationsContent" role="tab" aria-controls="publicationsContent" aria-selected="false">Publications</button>
-                        </nav>
-                    </div>
-
-                    <div id="researchContent" class="tab-content active" role="tabpanel" aria-labelledby="research-tab">
-                        <h2 class="section-title text-shadow-for-dark-mode-text"><b>Research Interests</b></h2>
-                        <ul class="list-disc list-inside space-y-2 mb-4 text-gray-100 text-shadow-for-dark-mode-text">
-                            <li><strong>Orchid seed storage behaviour:</strong> My research focuses on the ex situ conservation of orchids seeds in seed bank conditions and the potential long term storage of the orchids of the Mediterranean region.</li>
-                            <li><strong>Orchid seed germination behaviour:</strong> Regarding the germination behaviour of orchid species I focus on the study of individual factors on their germination, instead of complex media along, with the effect of in-situ conditions on the germination and quality of the produced seeds (e.g. effect of cross- and self-pollination on seed quality).</li>
-                            <li><strong>Population dynamics of rare plant species:</strong> Through in-situ annual, long-term (>10 years), monitoring of target species e.g. <i>Cephalanthera cucullata</i>, <i>Veronica oetaea</i>, the study of their ecophysiology and the application of population matrix models we aim to assess the future survival of the species, suggest and implement conservation actions.</li>
-                            <li><strong> Ex situ conservation of the seeds of the flora of Greece:</strong> With the NKUA Seed Bank team we aim to conserve seeds of the endemic and threatened plant species of the Greek flora the past 7 years during my collaboration with the NKUA Seed Bank we have targeted, collected and conserved in the seed bank aproximately 700 taxa represented by 800 collections.</li>
-                        </ul>
-                       <p class="text-gray-100 text-shadow-for-dark-mode-text">
-                            Current major project (Scientific Responsible Emeritus Professor Costas A. Thanos): <a href="http://users.uoa.gr/~cthanos/NKUASB_SeedConservationoftheFloraofGreece/" class="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer"><b>Conservig the flora of the Balkans: Native plants of Greece</b> (Funded By: RBG, Kew)</a>
-                        </p>
-                    </div>
-
-                    <div id="publicationsContent" class="tab-content" role="tabpanel" aria-labelledby="publications-tab">
-                        <h2 class="section-title text-shadow-for-dark-mode-text"><b><br>Selected Publications</br></b></h2>
-                        <p class="mb-4 text-gray-100 text-shadow-for-dark-mode-text">For a full list, please see my <a href="https://scholar.google.com/citations?hl=en&user=9K2HGgUAAAAJ&view_op=list_works&gmla=AIfU4H6QSTXdecYPabJQWFdJokmwXwmX2ARoEuveFgu19Vps090YL3YvuAySqgkFYgJ8R-WQonMN7EK9cvC4wKRz" class="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Google Scholar profile</a> or my CV.</p>
-                        <div class="space-y-6">
-                            <div class="publication-item">
-                                <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">"Orchid embryo-to-seed (E:S) ratio as an indicator of germination behaviour and its ecological implications"</h3>
-                                <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text"><strong>Oikonomidis S.</strong>, Thanos C.A. (2024). <em>Seed Science and Research</em>, 34, pp. 218-227.</p>
-                                <p class="text-sm mt-1">
-                                    <a href="https://www.cambridge.org/core/journals/seed-science-research/article/orchid-embryotoseed-es-ratio-as-an-indicator-of-germination-behaviour-and-its-ecological-implications/A29983FF8CDE194DA2ED85DEEB345DAA" class="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">[PDF]</a>
-                                </p>
-                                <p class="text-xs text-gray-300 mt-1 text-shadow-for-dark-mode-text"><em>Although the seeds of various Orchidaceae members can be readily germinated on sterile nutrient media, numerous species exhibit complete asymbiotic germination failure. Also, while seed morphology in orchids has been previously linked to dispersal, associations with germinability have not been widely explored. We compiled seed morphometric and germination data for 203 orchid species globally, drawing from international literature and our lab's unpublished findings. Based on (a) final germination percentage and (b) pre-treatment duration, two distinct groups of asymbiotic germination behaviour emerged – termed compliant and defiant, respectively. Additionally, a statistically significant relationship between germinability and the embryo-to-seed (E:S) length ratio was observed. E:S values tended to be lower in species with defiant germination and higher in those with compliant germination. We further correlated seed morphometric and germination data with phylogenetically and ecologically significant parameters (subfamily, growth form, mycoheterotrophy level, climatic zone and habitat shadiness). Notably, lower E:S values and defiant germination predominate in orchids of shaded habitats, while compliant germination is more prevalent in open habitats. Lastly, considering the mycoheterotrophy continuum, we propose that the reduction in the E:S ratio is linked to the adaptation of various orchid lineages to shaded habitats through both an increased dispersal ability and their greater reliance on fungal symbiosis.</em></p>
-                            </div>
-                            <div class="publication-item">
-                                <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">"Towards a standardised orchid germination protocol: determining the optimal duration of chemical scarification for orchid seeds by means of viability and permeability staining"</h3>
-                                <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text"><strong>Oikonomidis S.,</strong>, Koutsovoulou K., Tsiftsis S., Thanos C.A. (2024). <em>Plant Biosystems - An International Journal Dealing with all Aspects of Plant Biology</em>, 158, pp. 563-571.</p>
-                                <p class="text-sm mt-1">
-                                    <a href="https://www.tandfonline.com/doi/full/10.1080/11263504.2024.2347847" class="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">[DOI Link/PDF]</a>
-                                </p>
-                                 <p class="text-xs text-gray-300 mt-1 text-shadow-for-dark-mode-text"><em>Complex nutrient media are used for the germination of orchids in the laboratory. These substrates are also suitable for the growth of microbes and thus the sterilization of both the medium and the seeds prior to sowing is mandatory. The surface disinfection of orchid seeds with chemical substances eliminates possible infections and enhances germination in several cases, by chemically scarifying their seed coats. However, long durations of chemical treatments may result in viability loss, and consequently, precisely determining the optimal treatment duration is essential for developing effective germination protocols. In this study, the double staining technique with Tetrazolium Chloride and Trypan Blue is tested as a proxy method to determine the optimal chemical treatment duration for 10 orchid taxa of Greece. Various durations of chemical treatment with 5% Ca(OCl)<sub>2</sub> were carried out on independent seed samples which were subsequently tested, pairwise, for both germination and viability. The results in the corresponding experiments are extraordinarily similar and we conclude that the double viability staining is a quick and accurate technique in determining the permeability and optimal duration for chemical scarification prior to germination experiments. The storability potential of the taxa studied is discussed in comparison with previous data of the NKUA Seed Bank.</em></p>
-                            </div>
-                            <div class="publication-item">
-                                <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">"The effect of pollen origin (self- and cross-pollination) on seed production and viability in <i>Ophrys</i> (Orchidaceae)"</h3>
-                                <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text"><strong>Oikonomidis S.</strong>, Koutsovoulou K., Kaltsis A., Constantinou C., Andreou M., Kadis C., Georghiou K., Thanos C.A. (2024). <em>Botany Letters</em>, 171: 500-508.</p>
-                                <p class="text-sm mt-1">
-                                    <a href="https://www.tandfonline.com/doi/abs/10.1080/23818107.2024.2393360" class="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">[DOI Link/PDF]</a>
-                                </p>
-                                 <p class="text-xs text-gray-300 mt-1 text-shadow-for-dark-mode-text"><em>The pollination biology of the genus <i>Ophrys</i> has been extensively explored, primarily due to their utilisation of sexual deception to attract pollinators. Typically, members of this genus produce a low number of fruits per individual and are considered obligate crossers. However, instances of self-pollination in <i>Ophrys</i> are not uncommon, although the impact of pollen origin on seed production remains understudied. As a predominantly cross-pollinated genus we hypothesise that self-pollination in <i>Ophrys</i> has a negative effect on seed production. The results of the present work will support decision making for the conservation of the genus. We investigate the consequences of self- and cross-pollination on (a) empty seeds produced and (b) viability of sound seeds for three <i>Ophrys</i> species: <i>Ophrys aesculapii</i>, <i>Ophrys ferrum-equinum</i>, and <i>Ophrys kotschyi</i> native to the East Mediterranean region. Bagged individuals of these species were meticulously hand-pollinated with pollen sourced either from their own flowers or from neighbouring individuals. Significant differences were observed across all three species, both in terms of the number of empty seeds and the viability of the produced seeds, with significantly lower viability and higher number of empty seeds in seed collections from self-pollinated individuals. Despite being self-compatible, the three <i>Ophrys</i> species exhibited notable inbreeding depression, as evidenced by the outcomes of this study. Based on our results the implementation of controlled cross hand-pollination in wild population may contribute in the increase of the reproductive success of <i>Ophrys spp.</i> by increasing the quality and quantity of the produced seeds.</em></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="contact" class="scroll-mt-20">
-                <div class="content-card">
-                    <h2 class="section-title text-shadow-for-dark-mode-text">Get In Touch</h2>
-                    <p class="mb-6 text-gray-100 text-shadow-for-dark-mode-text">
-                           I'm always open to discussing research, potential collaborations, or interesting ideas. Feel free to reach out!
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-2 text-shadow-for-dark-mode-text">Contact Information</h3>
-                            <ul class="space-y-3">
-                                <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-1 text-gray-300 align-middle" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                                    </svg>
-                                    <strong>Email:</strong> <a href="mailto:soikonomidis@biol.uoa.gr" class="ml-1 text-blue-400 hover:underline">soikonomidis@biol.uoa.gr</a>
-                                </li>
-                                <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-1 text-gray-300 align-middle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                         <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v12a1 1 0 11-2 0V3a1 1 0 011-1zm5 2a1 1 0 011 1v12a1 1 0 11-2 0V5a1 1 0 011-1zm5 0a1 1 0 011 1v12a1 1 0 11-2 0V5a1 1 0 011-1zM2 18a1 1 0 001 1h14a1 1 0 001-1V6a1 1 0 00-1-1h-2.586a1 1 0 00-.707.293l-1.414 1.414A1 1 0 0112 8H8a1 1 0 01-.707-.293L5.879 6.293A1 1 0 005.172 6H3a1 1 0 00-1 1v12z" clip-rule="evenodd" />
-                                    </svg>
-                                    <strong>Office:</strong> <span class="ml-1">Section of Botany, Department of Biology, National and Kapodistrian University of Athens, 15784, Greece</span>
-                                </li>
-                                <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-1 text-gray-300 align-middle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                                    </svg>
-                                    <strong>Phone:</strong> <span class="ml-1">+30 6971634291</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-2 text-shadow-for-dark-mode-text">Find me online</h3>
-                            <ul class="space-y-3">
-                                 <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-2 text-facebook align-middle" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.142v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.086h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
-                                    </svg>
-                                    <a href="https://www.facebook.com/profile.php?id=100070040256387" target="_blank" rel="noopener noreferrer" class="ml-1 text-blue-400 hover:underline">Spyridon Oikonomidis on Facebook</a>
-                                </li>
-                                <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-1 text-gray-300 align-middle" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073 4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                    <a href="https://instagram.com/s.oikonomidis/?hl=el" target="_blank" rel="noopener noreferrer" class="ml-1 text-blue-400 hover:underline">Spyridon Oikonomidis on Instagram</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer class="bg-slate-950 text-gray-200 text-center py-6 mt-12 transition-colors duration-300"> <p class="text-shadow-for-dark-mode-text">&copy; <span id="currentYear"></span> Spyridon Oikonomidis. All rights reserved.</p>
-            <p class="text-sm text-shadow-for-dark-mode-text">Last updated: May 2026</p>
-        </footer>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Theme toggle logic removed
-
-            // Mobile menu toggle
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-             if (mobileMenuButton && mobileMenu) {
-                mobileMenuButton.addEventListener('click', () => {
-                    const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
-                    mobileMenuButton.setAttribute('aria-expanded', String(!isExpanded));
-                    mobileMenu.classList.toggle('hidden');
-                    const icons = mobileMenuButton.querySelectorAll('svg');
-                    if (icons.length === 2) {
-                        icons[0].classList.toggle('hidden', !isExpanded);
-                        icons[1].classList.toggle('hidden', isExpanded);
-                    }
-                });
-                const mobileNavLinks = mobileMenu.querySelectorAll('a.nav-link');
-                mobileNavLinks.forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                        mobileMenuButton.setAttribute('aria-expanded', 'false');
-                         const icons = mobileMenuButton.querySelectorAll('svg');
-                        if (icons.length === 2) { icons[0].classList.remove('hidden'); icons[1].classList.add('hidden'); }
-                    });
-                });
-            }
-
-            // Set current year in footer
-            const currentYearElement = document.getElementById('currentYear');
-            if (currentYearElement) currentYearElement.textContent = new Date().getFullYear();
-
-            // Tab functionality for interests.html
-            const tabButtons = document.querySelectorAll('.tab-button');
-            const tabContents = document.querySelectorAll('.tab-content');
-
-            tabButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const targetTab = button.dataset.tabTarget;
-
-                    tabButtons.forEach(btn => {
-                        btn.classList.remove('active');
-                        btn.setAttribute('aria-selected', 'false');
-                    });
-                    tabContents.forEach(content => {
-                        content.classList.remove('active');
-                        content.classList.add('hidden'); // Ensure others are hidden
-                    });
-
-                    button.classList.add('active');
-                    button.setAttribute('aria-selected', 'true');
-                    const activeContent = document.querySelector(targetTab);
-                    if (activeContent) {
-                        activeContent.classList.add('active');
-                        activeContent.classList.remove('hidden'); // Show the target
-                    }
-                });
-            });
-        });
-    </script>
+// Photograph viewer
+const box = document.getElementById('box');
+if (box) {
+  const links = [...document.querySelectorAll('.gallery a')];
+  let n = 0;
+  const show = k => {
+    n = (k + links.length) % links.length;
+    box.querySelector('img').src = links[n].href;
+    box.querySelector('img').alt = links[n].querySelector('img').alt;
+    box.querySelector('p').innerHTML = links[n].parentElement.querySelector('figcaption').innerHTML;
+  };
+  links.forEach((a, k) => a.addEventListener('click', e => { e.preventDefault(); show(k); box.showModal(); }));
+  box.addEventListener('click', e => {
+    if (e.target === box || e.target.closest('[data-close]')) box.close();
+    const s = e.target.closest('[data-step]'); if (s) show(n + Number(s.dataset.step));
+  });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(n + 1);
+    if (e.key === 'ArrowLeft') show(n - 1);
+  });
+}
+</script>
 </body>
 </html>
-
-

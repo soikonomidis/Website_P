@@ -1,294 +1,137 @@
-<!DOCTYPE html>
-<html lang="en" class="dark"> <head> <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work Experience - Spyridon Oikonomidis</title> <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class', // Keep dark mode enabled
-            theme: {
-                extend: {
-                    colors: {
-                        orcid: '#A6CE39',
-                        researchgate: '#00CCBB',
-                        facebook: '#1877F2'
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        html, body {
-            height: 100%; 
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            @apply transition-colors duration-300;
-            position: relative;
-            /* Default body styles for dark mode - text set to a light gray for readability */
-            @apply bg-slate-900 text-gray-100; /* Changed from text-gray-300 */
-        }
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience | Spyridon Oikonomidis</title>
+<meta name="description" content="Positions, education, teaching and talks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#dfeddc;--sheet:#f1f8ef;--ink:#1e5c38;--muted:#4a7158;--line:#b9cfb6;--orchid:#73286f;--mirror:#2b55a8;--saffron:#c4620a;--leaf:#3f7048;
+--serif:"Literata",Georgia,serif;--sans:"Commissioner",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--paper);color:var(--ink);font:400 1.02rem/1.65 var(--sans)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--orchid);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mirror);outline-offset:3px}
+h1,h2,h3,blockquote{font-family:var(--serif);line-height:1.15;font-weight:600}
+h1{font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-.02em;margin-bottom:1.2rem}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 1.2rem}
+h3{font-size:1.15rem;margin:0 0 .3rem}
+p{margin-bottom:1rem;max-width:68ch}
+.wrap{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+.narrow{max-width:860px}
+div.wrap{padding-block:0}
+main>div.wrap{padding-block:3.5rem}
+section .wrap{padding-block:4.5rem}
+.narrow h2{margin-top:3.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--sheet);padding:.5rem}
+.top{position:sticky;top:0;z-index:10;background:var(--sheet);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem;padding-block:.8rem}
+.brand{font:600 1.15rem var(--serif);color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:1.3rem}
+nav a{color:var(--ink);text-decoration:none;padding-block:.2rem;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--orchid)}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:1.5px solid var(--ink);padding:.65rem 1.15rem;border-radius:3px;text-decoration:none;font-weight:500;margin:0 .5rem .5rem 0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.hero{display:block;background:var(--sheet)}
+.intro{max-width:1140px;margin-inline:auto;padding:5rem clamp(1.25rem,5vw,5rem) 4rem}
+.role{font:400 1.35rem/1.6 var(--serif);max-width:40ch;margin-bottom:2rem}
+.specimen{position:relative;min-height:24rem;background:#222}
+.specimen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.specimen figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;display:block;background:var(--sheet);padding:.8rem 1rem;border:1px solid var(--ink);outline:4px solid var(--sheet)}
+figcaption small{display:block;color:var(--muted);font-size:.8rem}
+.specimen em{font:italic 600 1.15rem var(--serif)}
+button{font:500 .92rem var(--sans);cursor:pointer;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:.45rem .8rem}
+.about{display:grid;grid-template-columns:minmax(0,22rem) 1fr;gap:4rem;align-items:center}
+blockquote{font-style:italic;font-weight:400;font-size:1.5rem;color:var(--leaf);margin-bottom:1.5rem}
+.band{background:var(--sheet);border-block:1px solid var(--line)}
+.band h3{margin:3.5rem 0 1rem;font-size:1.4rem}
+.nums{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink)}
+.nums div{flex:1 1 8.5rem;display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:1rem 1rem 0 0}
+.nums dd{font:600 3rem/1 var(--serif);margin-bottom:.4rem}
+.nums dt{color:var(--muted);font-size:.9rem;line-height:1.35}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.legend button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;background:var(--c)}
+[data-h=nkua]{--c:var(--orchid)}[data-h=imfe]{--c:var(--leaf)}[data-h=other]{--c:var(--saffron)}[data-h=intl]{--c:var(--mirror)}
+ol,ul{list-style:none}
+.axis,.gantt li{display:grid;grid-template-columns:minmax(0,21rem) 1fr;gap:.8rem;align-items:center}
+.axis div{display:grid;grid-template-columns:repeat(10,1fr);font-size:.8rem;color:var(--muted)}
+.gantt li{border-top:1px solid var(--line);padding:.16rem 0}
+.t{font-size:.86rem;line-height:1.2}.t small{display:inline;margin-left:.5rem;color:var(--muted);font-size:.74rem;white-space:nowrap}
+.track{position:relative;height:1.1rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
+.bar{position:absolute;top:.25rem;height:.6rem;min-width:.6rem;border-radius:1rem;background:var(--c)}
+.bar.open{border-radius:1rem 0 0 1rem}
+[hidden]{display:none!important}
+.key b,.seeds b{display:inline-block;width:1.05rem;height:.72rem;border-radius:50%}
+b.p{background:var(--orchid)}b.c{border:2px solid var(--leaf)}
+.key{font-size:.9rem;color:var(--muted)}.key b{margin:0 .2rem 0 .6rem}.key b:first-child{margin-left:0}
+.seeds{display:grid;grid-template-columns:repeat(10,1fr);align-items:end;margin-bottom:2.5rem;text-align:center}
+.stack{display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:.5rem}
+.yr{display:block;border-top:2px solid var(--ink);font-size:.8rem;padding-top:.3rem}
+.rec li{display:grid;grid-template-columns:8.5rem 1fr;gap:1.2rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.rec li>span{color:var(--muted);font-size:.92rem}
+.rec p{margin:0}
+.pubs h3{font-size:1.1rem}
+details{margin-top:.5rem}summary{cursor:pointer;color:var(--mirror)}details p{margin-top:.5rem;font-size:.95rem}
+.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem;margin-bottom:4.5rem}
+.themes img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1rem}
+.gallery{columns:3 18rem;column-gap:1.2rem;margin-top:2rem}
+.gallery figure{break-inside:avoid;background:var(--sheet);border:1px solid var(--line);padding:.6rem;margin-bottom:1.2rem}
+.gallery img{width:100%;height:auto}
+.gallery figcaption{padding-top:.5rem;font-family:var(--serif)}
+dialog{margin:auto;border:0;background:#101512;color:#fff;padding:.8rem;width:min(1200px,96vw);max-height:96vh}
+dialog::backdrop{background:rgb(0 0 0/.85)}
+dialog img{max-height:80vh;margin-inline:auto}
+dialog div{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin-top:.7rem}
+dialog p{margin:0 1rem;font-family:var(--serif)}
+footer{background:#143d26;color:#d5ecdc}
+footer a{color:#fff}
+.foot{display:grid;grid-template-columns:1.4fr 1.2fr .8fr;gap:2.5rem;padding-block:4.5rem 3rem}
+address{font-style:normal}
+.mail{font:600 1.2rem var(--serif);overflow-wrap:anywhere}
+.foot small{grid-column:1/-1;text-align:center;border-top:1px solid #3f6a50;margin-top:1rem;padding-top:2rem}
+@media(max-width:820px){
+.hero,.about,.foot,.themes{grid-template-columns:1fr}
+.specimen{min-height:105vw}
+.about{gap:2rem}
+.axis{display:none}
+.gantt li{grid-template-columns:1fr;gap:.2rem}
+.rec li{grid-template-columns:1fr;gap:.2rem}
+.yr{writing-mode:vertical-rl;margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Spyridon Oikonomidis</a><nav aria-label="Main"><a href="index.html">Home</a><a href="experience.html" aria-current=page>Experience</a><a href="interests.html">Research</a><a href="nature_photography.html">Photographs</a></nav></div></header>
+<main id="main">
+<div class="wrap narrow"><h1>Experience</h1>
+<p><a class="btn" href="https://raw.githubusercontent.com/soikonomidis/Personal_page/main/2_Oikonomidis_CV.pdf">Download full CV (PDF)</a> <a class="btn ghost" href="index.html#glance">See the project timeline</a></p>
+<h2>Positions</h2><ul class="rec"><li><span>2019 to present</span><div><h3>Research Associate, NKUA Seed Bank, Athens</h3><p>Seed collection, post-collection handling and ex situ conservation of native Greek plants.</p></div></li><li><span>2026</span><div><h3>Species Survival Officer for Orchids, CSS Wilhelma, Stuttgart</h3><p>March to April 2026.</p></div></li><li><span>2024 to present</span><div><h3>Research Associate (no salary), A. Takhtajan Institute of Botany, Yerevan</h3><p>Conservation of the orchids of Armenia. I do this work <strong>without a salary</strong>.</p></div></li><li><span>2021 to present</span><div><h3>Research Associate, Institute of Mediterranean Forest Ecosystems, Athens</h3><p>Population ecology and seed ecophysiology of <i>Juniperus drupacea</i>, <i>Acer hyrcanum</i> subsp. <i>reginae-amaliae</i> and <i>Liquidambar orientalis</i>.</p></div></li><li><span>2025</span><div><h3>Research Associate, Forest Research Institute, Thessaloniki</h3><p>Causes of vegetation die-back on Chrysi island and the measures needed.</p></div></li><li><span>2023</span><div><h3>Research Associate, University of Patras</h3><p>Red Lists of threatened species of plants, animals and fungi of Greece.</p></div></li><li><span>2022</span><div><h3>Research Associate, Democritus University of Thrace</h3><p>Orchids of the North Pindos National Park.</p></div></li></ul><h2>Education and training</h2><ul class="rec"><li><span>2020 to 2024</span><div><h3>Ph.D., National and Kapodistrian University of Athens</h3><p>Orchids of Greece: Seed Biology and Ex Situ Conservation.</p></div></li><li><span>2014 to 2019</span><div><h3>B.Sc. in Biology, National and Kapodistrian University of Athens</h3></div></li><li><span>2025</span><div><h3>Seed Conservation Trainer certification</h3><p>Millennium Seed Bank, RBG Kew.</p></div></li><li><span>2022</span><div><h3>Exceptional Species Training and Seed Conservation Techniques courses</h3><p>Millennium Seed Bank Partnership.</p></div></li></ul><h2>Teaching</h2><ul class="rec"><li><span>2025</span><div><h3>Organiser, 1st Seed Conservation Techniques International Course</h3><p>Drama, Greece.</p></div></li><li><span>2025</span><div><h3>Orchid Seed Conservation workshop</h3><p>Organisation and delivery, for the NKUA and Takhtajan Institute collaboration.</p></div></li><li><span>2025</span><div><h3>Co-supervision of one M.Sc. internship</h3></div></li><li><span>2021 to 2023</span><div><h3>Assistant instructor, Plant Physiology laboratory</h3><p>NKUA.</p></div></li><li><span>2017 to 2024</span><div><h3>Field and laboratory support for B.Sc. theses</h3><p>Athens and Ioannina.</p></div></li></ul><h2>Invited talks</h2><ul class="rec"><li><span>2024</span><div>Ten years of monitoring Mediterranean temporary ponds in Greece. LIFE PRIMED final conference, Drama.</div></li><li><span>2023</span><div><i>Veronica oetaea</i> and the management actions for its conservation. Lamia.</div></li><li><span>2023</span><div>Evaluation of <i>Juniperus drupacea</i> populations and reproductive biology. JUNIDRONE, Athens.</div></li><li><span>2023</span><div>Reproductive and conservation biology of the orchids of Greece. Millennium Seed Bank, Kew.</div></li><li><span>2022</span><div>Conservation of the Mediterranean temporary ponds of Mt. Oeta. Botanical Garden of Rome.</div></li><li><span>2021</span><div>Enhancing <i>Veronica oetaea</i> in the temporary ponds of Mt. Oeta.</div></li><li><span>2017</span><div>Aspects of Mediterranean plant species biology. Piraeus.</div></li></ul><h2>Awards</h2><ul class="rec"><li><span>2022</span><div>Scholarship for Ph.D. candidates, Hellenic Foundation for Research and Innovation (H.F.R.I.)</div></li><li><span>2022</span><div>Travel grant, Seed Ecology VII, Gijón</div></li><li><span>2021</span><div>Young Fellow Award, 23rd World Orchid Conference</div></li><li><span>2019</span><div>Commendation, NKUA Faculty of Biology photography competition</div></li></ul>
+<h2>Peer review</h2><p>Biological Conservation, CryoLetters, Frontiers in Ecology and Evolution, Journal for Nature Conservation, Plant Biology, Plant Biosystems, Plant Cell, Tissue and Organ Culture, Plant Ecology, Plant Growth Regulation, Seed Science Research, and Water, Air, &amp; Soil Pollution.</p>
+<h2>Skills</h2><p>R, Python, SQL, JavaScript, HTML, CSS and LaTeX. QGIS and QField. Adobe Photoshop, Lightroom, Illustrator, InDesign and Premiere. Field identification of more than 2,500 plant and 1,000 animal taxa. English and French.</p>
+<h2>Memberships</h2><p>Hellenic Botanical Society, GENMEDA, International Society for Seed Science and ENSCONET.</p></div>
+</main>
+<footer id="contact"><div class="wrap foot">
+<div><h2>Get in touch</h2><p>I am always glad to discuss research and possible collaborations.</p>
+<p><a class="mail" href="mailto:soikonomidis@biol.uoa.gr">soikonomidis@biol.uoa.gr</a></p></div>
+<address>Seed Bank, Section of Botany<br>Department of Biology<br>National and Kapodistrian University of Athens<br>15784 Athens, Greece<br><a href="tel:+306971634291">+30 6971634291</a></address>
+<ul>
+<li><a href="https://orcid.org/0000-0003-4779-6897">ORCID</a></li>
+<li><a href="https://scholar.google.com/citations?hl=en&amp;user=9K2HGgUAAAAJ">Google Scholar</a></li>
+<li><a href="https://www.researchgate.net/profile/Spyridon-Oikonomidis">ResearchGate</a></li>
+<li><a href="https://instagram.com/s.oikonomidis/">Instagram</a></li>
+<li><a href="https://www.facebook.com/profile.php?id=100070040256387">Facebook</a></li>
+</ul>
+<small>© 2026 Spyridon Oikonomidis. Last updated December 2026.</small>
+</div></footer>
 
-        .section-title {
-            /* Styles for dark mode - text set to white */
-            @apply text-2xl font-semibold text-white mb-6 pb-2 border-b border-gray-700; /* Changed from text-gray-100 */
-        }
-        .nav-link {
-            /* Nav links are white in dark mode */
-            @apply px-4 py-2 rounded-md text-sm font-bold text-white hover:bg-green-600 hover:text-white transition-colors;
-        }
-        .nav-link-active {
-            @apply bg-green-700 text-white font-bold;
-        }
-        .content-card {
-            /* Content card in dark mode */
-            @apply bg-slate-800 p-6 rounded-lg shadow-lg;
-        }
-
-        /* Styles for page background */
-        .page-background-image {
-            background-image: url('https://raw.githubusercontent.com/soikonomidis/Personal_page/main/Background.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-        }
-        .page-background-overlay {
-            /* Original overlay opacity for dark mode */
-            background-color: rgba(0, 0, 0, 0.40); 
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-        .content-on-top {
-            position: relative;
-            z-index: 1;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background-color: transparent;
-        }
-        .content-on-top > main {
-            flex-grow: 1;
-        }
-        /* Custom text shadow for better readability on dark backgrounds */
-        .text-shadow-for-dark-mode-text {
-             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); 
-        }
-    </style>
-    </head>
-<body class="bg-slate-900 text-gray-100"> <div class="page-background-image"></div>
-    <div class="page-background-overlay"></div>
-
-    <div class="content-on-top">
-        <header class="bg-green-700 shadow-md sticky top-0 z-50 transition-colors duration-300"> <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-16">
-                    <div class="flex items-center">
-                        <a href="index.html" class="text-xl font-bold text-white text-shadow-for-dark-mode-text">Spyridon Oikonomidis</a>
-                    </div>
-                    <div class="hidden md:flex items-center">
-                        <div class="ml-10 flex items-baseline space-x-4">
-                            <a href="index.html#about" class="nav-link text-shadow-for-dark-mode-text">About</a>
-                            <a href="experience.html" class="nav-link nav-link-active text-shadow-for-dark-mode-text">Experience</a>
-                            <a href="interests.html" class="nav-link text-shadow-for-dark-mode-text">Interests</a>
-                            <a href="nature_photography.html" class="nav-link text-shadow-for-dark-mode-text">Nature Photography</a>
-                        </div>
-                        </div>
-                    <div class="md:hidden flex items-center">
-                         <button id="mobile-menu-button" type="button" class="ml-auto inline-flex items-center justify-center p-2 rounded-md text-green-100 hover:text-white hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
-                            <span class="sr-only">Open main menu</span>
-                            <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                            <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </nav>
-            <div class="md:hidden hidden" id="mobile-menu">
-                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                    <a href="index.html#about" class="block nav-link text-base text-shadow-for-dark-mode-text">About</a>
-                    <a href="experience.html" class="block nav-link text-base nav-link-active text-shadow-for-dark-mode-text">Experience</a>
-                    <a href="interests.html" class="block nav-link text-base text-shadow-for-dark-mode-text">Interests</a>
-                    <a href="nature_photography.html" class="block nav-link text-base text-shadow-for-dark-mode-text">Nature Photography</a>
-                </div>
-            </div>
-        </header>
-
-        <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <section id="experience" class="mb-20 scroll-mt-20"> <div class="content-card">
-                    <h2 class="section-title text-shadow-for-dark-mode-text"><b>Work Experience</b></h2>
-                    <div class="space-y-6">
-                        <div>
-                            <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">Research Associate</h3>
-                            <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text">NKUA Seed Bank| Athens, Greece | Jan 2019 - Present </p>
-                            <ul class="list-disc list-inside mt-2 ml-4 text-sm text-gray-200 space-y-1 text-shadow-for-dark-mode-text">
-                                <li>Collaboration in 12 funded research programmes.</li>
-                                <li> Worked in-situ and ex-situ for the conservation of more than 500 target species of the Greek flora.</li>
-                                <li>Main focus of my research is the orchid seed biology and conservation.</li>
-                                <li>Finished my BSc. Thesis on orchid propagation (2018-2019)</li>
-                                <li>Finished my Ph.D. on orchid seed ecophysiology and ex situ conservation (2020-2024)</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">Research Associate</h3>
-                            <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text">Institute of Mediterranean Forest Ecosystems | Athens, Greece | Sep 2020 - Present </p>
-                            <ul class="list-disc list-inside mt-2 ml-4 text-sm text-gray-200 space-y-1 text-shadow-for-dark-mode-text">
-                                <li>Collaboration in 4 funded research programmes.</li>
-                                <li>Population ecology and seed ecophysiology of target tree species: 1) <i> Acer hyrcanum subsp. reginae-amaliae</i> 2) <i> Abies cephalonica</i> 3) <i> Juniperus drupacea</i> 4) <i> Liquidambar orientalis</i>.</li>
-                            </ul>
-                        </div>
-						  <div>
-                            <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">Research Associate</h3>
-                            <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text">The Department of Forestry and Natural Enviroment, Democritus University of Thrace | Drama, Greece | April 2022 - December 2022 </p>
-                            <ul class="list-disc list-inside mt-2 ml-4 text-sm text-gray-200 space-y-1 text-shadow-for-dark-mode-text">
-                                <li>Collaboration in 1 funded research programme.</li>
-                                <li>Seed biology of orchid species from North Greece.</li>
-                            </ul>
-                        </div>
-						<div>
-                            <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">Research Associate</h3>
-                            <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text">section of Botany, Department of Biology, University of Patras, | Patra, Greece | April 2023 - November 2023 </p>
-                            <ul class="list-disc list-inside mt-2 ml-4 text-sm text-gray-200 space-y-1 text-shadow-for-dark-mode-text">
-                                <li>Collaboration in 1 funded research programme.</li>
-                                <li>Compilation of Red Lists of Threatened Species of Plants, Animalsand Fungi of Greece (WP1).</li>
-                            </ul>
-                        </div>
-						 <div>
-                            <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">Research Associate</h3>
-                            <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text">A. Takhtajan Institute of Botany, Armenian National Academy of Sciences | Yerevan, Armenia | September 2024 - Present </p>
-                            <ul class="list-disc list-inside mt-2 ml-4 text-sm text-gray-200 space-y-1 text-shadow-for-dark-mode-text">
-                                <li>Collaboration in 1 funded research programme.</li>
-                                <li>Conservation of the orchids of Armernia.</li>
-                            </ul>
-                        </div>
-						 <div>
-                            <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">Research Associate</h3>
-                            <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text">Forest Research Institute of Thessaloniki | Thessaloniki, Greece | March 2025 - February 2026 </p>
-                            <ul class="list-disc list-inside mt-2 ml-4 text-sm text-gray-200 space-y-1 text-shadow-for-dark-mode-text">
-                                <li>Collaboration in 1 funded research programme.</li>
-                                <li>Population assessment and conservation measures for the <i>Juniperus oxycedrus</i> subsp. <i>macrocarpa</i> and <i>Juniperus turbinata</i>.</li>
-                            </ul>
-                        </div>
-						 <div>
-                            <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">Species Survival Officer for Orchids - CSS Wilhelma</h3>
-                            <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text">Wilhelma Zoologisch-Botanischer Garten Stuttgart | Stuttgart, Germany | March 2026 - April 2026 </p>
-                            <ul class="list-disc list-inside mt-2 ml-4 text-sm text-gray-200 space-y-1 text-shadow-for-dark-mode-text">
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white text-shadow-for-dark-mode-text">Teaching</h3>
-                            <p class="text-sm text-gray-200 text-shadow-for-dark-mode-text">Section of Botany, Department of Biology National and Kapodistrian University of Athens | Athens, Greece | Sep 2016 - February 2026</p>
-                            <ul class="list-disc list-inside mt-2 ml-4 text-sm text-gray-200 space-y-1 text-shadow-for-dark-mode-text">
-                                <li>Plant Physiology undergraduate course - Department of Biology, National and Kapodistrian University of Athens (2020-2023) <b>Lab Teaching Assistant</b>.</li>
-                                <li>8 BSc. students theses - Department of Biology, National and Kapodistrian University of Athens (2019-2024) <b> Field and lab work assistance</b>.</li>
-                                <li>Orchid ex-situ seed conservation methods: Workshop - Department of Biology, National and Kapodistrian University of Athens (March 2025) <b> Preparation, Coordination and Implementation of the workshop</b>.</li>
-                                <li>1 MSc. student: Erasmus+ Internship - Department of Biology, National and Kapodistrian University of Athens (May-June 2025) <b>Co-supervision</b>.</li>
-								<li>Seed Conservation Trainer <b>Millennium Seed Bank Partnership Associate (RBG, Kew)</b>.</li>
-                            </ul>
-                        </div>
-                        </div>
-                </div>
-            </section>
-
-            <section id="contact" class="scroll-mt-20">
-                <div class="content-card">
-                    <h2 class="section-title text-shadow-for-dark-mode-text">Get In Touch</h2>
-                    <p class="mb-6 text-gray-100 text-shadow-for-dark-mode-text">
-                          I'm always open to discussing research, potential collaborations, or interesting ideas. Feel free to reach out!
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-2 text-shadow-for-dark-mode-text">Contact Information</h3>
-                            <ul class="space-y-3">
-                                <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-1 text-gray-300 align-middle" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                                    </svg>
-                                    <strong>Email:</strong> <a href="mailto:soikonomidis@biol.uoa.gr" class="ml-1 text-blue-400 hover:underline">soikonomidis@biol.uoa.gr</a>
-                                </li>
-                                <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-1 text-gray-300 align-middle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"> <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v12a1 1 0 11-2 0V3a1 1 0 011-1zm5 2a1 1 0 011 1v12a1 1 0 11-2 0V5a1 1 0 011-1zm5 0a1 1 0 011 1v12a1 1 0 11-2 0V5a1 1 0 011-1zM2 18a1 1 0 001 1h14a1 1 0 001-1V6a1 1 0 00-1-1h-2.586a1 1 0 00-.707.293l-1.414 1.414A1 1 0 0112 8H8a1 1 0 01-.707-.293L5.879 6.293A1 1 0 005.172 6H3a1 1 0 00-1 1v12z" clip-rule="evenodd" />
-                                    </svg>
-                                    <strong>Office:</strong> <span class="ml-1">Section of Botany, Department of Biology, National and Kapodistrian University of Athens, 15784, Greece</span>
-                                </li>
-                                <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-1 text-gray-300 align-middle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"> <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                                    </svg>
-                                    <strong>Phone:</strong> <span class="ml-1">+30 6971634291</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-2 text-shadow-for-dark-mode-text">Find me online</h3>
-                            <ul class="space-y-3">
-                                 <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-2 text-facebook align-middle" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.142v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.086h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
-                                    </svg>
-                                    <a href="https://www.facebook.com/profile.php?id=100070040256387" target="_blank" rel="noopener noreferrer" class="ml-1 text-blue-400 hover:underline">Spyridon Oikonomidis on Facebook</a>
-                                </li>
-                                <li class="flex items-center text-gray-100 text-shadow-for-dark-mode-text">
-                                    <svg class="w-5 h-5 inline mr-1 text-gray-300 align-middle" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073 4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                    <a href="https://instagram.com/s.oikonomidis/?hl=el" target="_blank" rel="noopener noreferrer" class="ml-1 text-blue-400 hover:underline">Spyridon Oikonomidis on Instagram</a>
-                                </li>
-                                </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer class="bg-slate-950 text-gray-200 text-center py-6 transition-colors duration-300"> <p class="text-shadow-for-dark-mode-text">&copy; <span id="currentYear"></span> Spyridon Oikonomidis. All rights reserved.</p>
-            <p class="text-sm text-shadow-for-dark-mode-text">Last updated: May 2026</p>
-        </footer>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Theme toggle logic removed
-
-            // Mobile menu toggle
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (mobileMenuButton && mobileMenu) {
-                mobileMenuButton.addEventListener('click', () => {
-                    const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
-                    mobileMenuButton.setAttribute('aria-expanded', String(!isExpanded));
-                    mobileMenu.classList.toggle('hidden');
-                    const icons = mobileMenuButton.querySelectorAll('svg');
-                    if (icons.length === 2) {
-                        icons[0].classList.toggle('hidden', !isExpanded);
-                        icons[1].classList.toggle('hidden', isExpanded);
-                    }
-                });
-                const mobileNavLinks = mobileMenu.querySelectorAll('a.nav-link');
-                mobileNavLinks.forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                        mobileMenuButton.setAttribute('aria-expanded', 'false');
-                         const icons = mobileMenuButton.querySelectorAll('svg');
-                        if (icons.length === 2) { icons[0].classList.remove('hidden'); icons[1].classList.add('hidden'); }
-                    });
-                });
-            }
-
-            // Set current year in footer
-            const currentYearElement = document.getElementById('currentYear');
-            if (currentYearElement) currentYearElement.textContent = new Date().getFullYear();
-        });
-    </script>
 </body>
 </html>
-
-
-
-
